@@ -11,7 +11,16 @@ require("dotenv").config();
 // Connect to MongoDB
 connectDB();
 
-const taskRoutes = require("./routes/tasks");
+
+const authRoutes = require('./src/routes/auth.routes');
+const taskRoutes = require('./src/routes/tasks');
+// const taskRoutes = require("./routes/tasks");
+
+
+
+app.use('/api/auth', authRoutes);
+
+
 app.use("/api/tasks", taskRoutes);  // <- /api/tasks صحيح
 
 // Test route
